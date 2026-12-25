@@ -27,6 +27,20 @@ Copy the closest example to `src/videos/05_my_story` (Roblox: copy `03_roblox_10
 - `solids.ts` — collision boxes for the checks · `VERSION` — v1, v2… (bump it for every new render)
 Then run render.command and pick it.
 
+### The Last Checkpoint
+`src/videos/05_last_checkpoint_v1` through `v3` contain the first 10 seconds, with their corresponding previews in `out/`. Version 3 uses the locally generated narration and original soundtrack in `public/last_checkpoint/`; its soundtrack can be regenerated to a new path with `node src/videos/05_last_checkpoint_v3/soundtrack.mjs <output.wav>`.
+
+Version 4 expands the approved prototype to 90 seconds, with timed captions, locally generated narration, and a separate original soundtrack. Version 5 preserves that render and refines the camera and character staging while reusing the v4 audio. Regenerate the soundtrack to a **new** file with `node src/videos/05_last_checkpoint_v5/soundtrack.mjs <output.wav>`.
+
+On Windows PowerShell, run the gates and focused continuity tests, then render version 5 to a new filename:
+```powershell
+$env:VIDEO = '05_last_checkpoint_v5'
+.\node_modules\.bin\tsx.cmd --tsconfig src/videos/05_last_checkpoint_v5/tsconfig.json src/engine/check/gates.ts
+.\node_modules\.bin\tsx.cmd --tsconfig src/videos/05_last_checkpoint_v5/tsconfig.json --test src/videos/05_last_checkpoint_v5/stage.test.ts
+.\node_modules\.bin\remotion.cmd render src/index.ts Preview out/last_checkpoint_v5_new.mp4 --concurrency=2 --timeout=120000 --gl=angle
+```
+The shared gates do not check the separately rendered Roblox characters; the story tests and visual inspection supplement them.
+
 ## Tools (src/engine/tools/)
 | tool | what |
 |---|---|
